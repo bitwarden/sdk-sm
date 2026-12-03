@@ -49,6 +49,7 @@ jobs:
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
         with:
           toolchain: stable
+          components: llvm-tools
 
       - name: Cache cargo registry
         uses: Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5 # v2.8.2
@@ -71,13 +72,16 @@ jobs:
         if: ${{ contains(matrix.settings.target, 'musl') }}
         env:
           RUSTFLAGS: "-D warnings"
+          # Go disallows linking LTO .llvmbc sections. Must be set via the profile (not RUSTFLAGS) so cargo
+          # builds dependencies as native objects instead of bitcode-only rlibs.
+          CARGO_PROFILE_RELEASE_LTO: "off"
         run: cargo zigbuild -p bitwarden-c --target ${{ matrix.settings.target }} --release
 
       # Build Rust for windows-gnu
       - name: Build Rust for - ${{ matrix.settings.target }}
         if: ${{ matrix.settings.target == 'x86_64-pc-windows-gnu' }}
         env:
-          RUSTFLAGS: "-D warnings"
+          RUSTFLAGS: "-D warnings" # LTO is already off in the release-windows profile
         run: cargo build --locked -p bitwarden-c --target ${{ matrix.settings.target }} --profile=release-windows
 
       # Build Rust for !musl && !windows-gnu
@@ -85,8 +89,27 @@ jobs:
         if: ${{ !contains(matrix.settings.target, 'musl') && matrix.settings.target != 'x86_64-pc-windows-gnu' }}
         env:
           RUSTFLAGS: "-D warnings"
+          # Go disallows linking LTO .llvmbc sections. Must be set via the profile (not RUSTFLAGS) so cargo
+          # builds dependencies as native objects instead of bitcode-only rlibs.
+          CARGO_PROFILE_RELEASE_LTO: "off"
           MACOSX_DEPLOYMENT_TARGET: "10.14" # allows using new macos runner versions while still supporting older systems
         run: cargo build --locked -p bitwarden-c --target ${{ matrix.settings.target }} --release
+
+      # Go's cgo refuses to link static libraries containing LLVM bitcode sections, which the
+      # precompiled Rust standard library always includes regardless of our LTO settings.
+      - name: Strip LLVM bitcode from static library
+        if: ${{ !contains(matrix.settings.target, 'msvc') }}
+        shell: bash
+        env:
+          _PROFILE_DIR: ${{ matrix.settings.target == 'x86_64-pc-windows-gnu' && 'release-windows' || 'release' }}
+          _TARGET: ${{ matrix.settings.target }}
+        run: |
+          OBJCOPY="$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n 's/^host: //p')/bin/rust-objcopy"
+          LIB="target/$_TARGET/$_PROFILE_DIR/libbitwarden_c.a"
+          "$OBJCOPY" \
+            --remove-section=.llvmbc --remove-section=.llvmcmd \
+            --remove-section=__LLVM,__bitcode --remove-section=__LLVM,__cmdline \
+            "$LIB"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

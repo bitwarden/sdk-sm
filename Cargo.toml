@@ -29,6 +29,36 @@ log = "0.4.20"
 schemars = { version = ">=1.0.0, <2.0", features = ["uuid1", "chrono04"] }
 tokio = { version = "1.36.0", features = ["macros"] }
 
+# TEMP: replace with released crates before merge
+[patch.crates-io]
+bitwarden-api-api = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-api-base = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-api-identity = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-api-key-connector = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-auth = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-cli = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-commercial-marker = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-core = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-core-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-crypto = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-encoding = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-error = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-error-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-generators = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-logging = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-logging-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-managed-settings-types = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-organizations = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-policies = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-random = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-sensitive-value = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-sm = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-state = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-state-bridge-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-threading = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-uuid = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+bitwarden-uuid-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "sm-1269/member-sign-in" }
+
 [workspace.lints.clippy]
 allow-attributes = "deny"
 unused_async = "deny"

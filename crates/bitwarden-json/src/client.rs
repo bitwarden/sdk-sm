@@ -12,6 +12,11 @@ use crate::{
     response::{Response, ResponseIntoString},
 };
 
+/// The serde error is dropped because it can quote the offending value, which may be a credential.
+fn parse_command(value: serde_json::Value) -> Result<Command, String> {
+    serde_json::from_value(value).map_err(|_| "Invalid command value".to_string())
+}
+
 pub struct Client(SecretsManagerClient);
 
 impl Client {
@@ -42,11 +47,9 @@ impl Client {
             }
         }
 
-        let cmd: Command = match serde_json::from_value(cmd_value) {
+        let cmd = match parse_command(cmd_value) {
             Ok(cmd) => cmd,
-            Err(e) => {
-                return Response::error(format!("Invalid command value: {}", e)).into_string();
-            }
+            Err(message) => return Response::error(message).into_string(),
         };
 
         let client = &self.0;
@@ -243,5 +246,28 @@ impl Client {
             }
         }
         None
+    }
+}
+
+#[cfg(all(test, feature = "member"))]
+mod tests {
+    use serde_json::json;
+
+    use super::parse_command;
+
+    #[test]
+    fn mistyped_unlock_field_is_not_echoed() {
+        let secret = "hunter2-super-secret";
+        let err = parse_command(json!({
+            "loginMember": {
+                "clientId": "user.x",
+                "clientSecret": "s",
+                "unlock": { "masterPassword": { "password": { "value": secret } } }
+            }
+        }))
+        .unwrap_err();
+
+        assert!(!err.contains(secret));
+        assert_eq!(err, "Invalid command value");
     }
 }

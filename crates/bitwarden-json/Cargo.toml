@@ -17,6 +17,7 @@ license-file.workspace = true
 
 [features]
 secrets = ["bitwarden/secrets"] # Secrets manager API
+member = ["secrets", "bitwarden/member"] # Member sign-in and access management
 
 [dependencies]
 bitwarden = { workspace = true }

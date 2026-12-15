@@ -60,6 +60,14 @@ jobs:
           ref: main
           persist-credentials: true
 
+      - name: Set up Node
+        uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable Corepack
+        run: corepack enable && corepack prepare --activate
+
       - name: Create Version Branch
         id: create-branch
         run: |
@@ -77,7 +85,7 @@ jobs:
         if: ${{ inputs.project == 'napi' }}
         working-directory: "crates/bitwarden-napi"
         run: |
-          npm ci
+          pnpm install --frozen-lockfile
           npm version "${_VERSION}"
 
       - name: Bump napi crate Version
@@ -193,8 +201,8 @@ jobs:
       - name: Run prettier
         if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
         run: |
-          npm ci
-          npm run prettier
+          pnpm install --frozen-lockfile
+          pnpm run prettier
 
       - name: Commit files
         if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}

@@ -60,7 +60,7 @@ using [schemars](https://crates.io/crates/schemars). The _json schemas_ are late
 the API bindings for each language using [QuickType](https://github.com/quicktype/quicktype).
 
 ```bash
-npm run schemas
+pnpm run schemas
 ```
 
 ## Developer tools

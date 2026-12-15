@@ -105,11 +105,19 @@ jobs:
       - name: Check
         run: cargo check -p bitwarden-wasm --target wasm32-unknown-unknown
 
+      - name: Set up Node
+        uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable Corepack
+        run: corepack enable && corepack prepare --activate
+
       - name: Install wasm-pack
-        run: npm --ignore-scripts ci
+        run: pnpm install --frozen-lockfile
 
       - name: Wasm-pack test firefox
-        run: npx --ignore-scripts wasm-pack test --headless --firefox crates/bitwarden-wasm
+        run: pnpm exec wasm-pack test --headless --firefox crates/bitwarden-wasm
 
       - name: Wasm-pack test chrome
-        run: npx --ignore-scripts wasm-pack test --headless --chrome crates/bitwarden-wasm
+        run: pnpm exec wasm-pack test --headless --chrome crates/bitwarden-wasm

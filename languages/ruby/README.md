@@ -107,7 +107,7 @@ puts response
 Prerequisites:
 
 - Ruby >= 3.0 installed
-- Generate schemas `npm run schemas`
+- Generate schemas `pnpm run schemas`
 
 ```bash
 # Navigate to the ruby language folder

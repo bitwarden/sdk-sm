@@ -35,7 +35,7 @@ using [schemars](https://crates.io/crates/schemars). The _json schemas_ are late
 the API bindings for each language using [QuickType](https://github.com/quicktype/quicktype).
 
 ```bash
-npm run schemas
+pnpm run schemas
 ```
 
 ## Key Concepts
@@ -81,7 +81,7 @@ Key feature flags include:
 When you modify the Rust API structs, regenerate the JSON schemas and language bindings:
 
 ```bash
-npm run schemas
+pnpm run schemas
 ```
 
 This generates JSON schemas from Rust structs and updates all language binding code using QuickType.

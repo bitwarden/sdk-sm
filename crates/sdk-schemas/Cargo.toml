@@ -16,7 +16,7 @@ keywords.workspace = true
 [dependencies]
 anyhow = "1.0.82"
 bitwarden = { workspace = true }
-bitwarden-json = { path = "../bitwarden-json" }
+bitwarden-json = { path = "../bitwarden-json", features = ["member"] }
 itertools = "0.15.0"
 schemars = { workspace = true, features = ["preserve_order"] }
 serde_json = "1.0.113"

@@ -107,6 +107,20 @@ struct SchemaTypes {
     projects: Response<bitwarden::secrets_manager::projects::ProjectsResponse>,
     projects_delete: Response<bitwarden::secrets_manager::projects::ProjectsDeleteResponse>,
     password: Response<String>,
+    login_member: Response<bitwarden::secrets_manager::client::MemberLoginResponse>,
+    machine_account: Response<bitwarden::secrets_manager::machine_accounts::MachineAccountResponse>,
+    machine_accounts:
+        Response<bitwarden::secrets_manager::machine_accounts::MachineAccountsResponse>,
+    machine_accounts_delete:
+        Response<bitwarden::secrets_manager::machine_accounts::MachineAccountsDeleteResponse>,
+    access_token_create:
+        Response<bitwarden::secrets_manager::access_tokens::AccessTokenCreateResponse>,
+    access_tokens: Response<bitwarden::secrets_manager::access_tokens::AccessTokensResponse>,
+    access_tokens_revoke:
+        Response<bitwarden::secrets_manager::access_tokens::AccessTokensRevokeResponse>,
+    access_policies: Response<bitwarden::secrets_manager::access_policies::AccessPolicies>,
+    potential_grantees:
+        Response<bitwarden::secrets_manager::access_policies::PotentialGranteesResponse>,
 }
 
 fn main() -> Result<()> {

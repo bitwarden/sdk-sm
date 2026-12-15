@@ -9,8 +9,8 @@ import (
 #cgo LDFLAGS: -lbitwarden_c
 #cgo linux,amd64 LDFLAGS: -L ./lib/linux-x64 -lm
 #cgo linux,arm64 LDFLAGS: -L ./lib/linux-arm64 -lm
-#cgo darwin,amd64 LDFLAGS: -L ./lib/darwin-x64 -framework Security -framework SystemConfiguration
-#cgo darwin,arm64 LDFLAGS: -L ./lib/darwin-arm64 -framework Security -framework SystemConfiguration
+#cgo darwin,amd64 LDFLAGS: -L ./lib/darwin-x64 -framework Security -framework SystemConfiguration -framework CoreFoundation
+#cgo darwin,arm64 LDFLAGS: -L ./lib/darwin-arm64 -framework Security -framework SystemConfiguration -framework CoreFoundation
 #cgo windows,amd64 LDFLAGS: -L ./lib/windows-x64 -lbitwarden_c -ladvapi32 -lbcrypt -lcrypt32 -lcryptnet -lkernel32 -lncrypt -lntdll -luserenv -lws2_32 -lmsvcrt -loleaut32 -lruntimeobject
 #include <stdlib.h>
 typedef void* ClientPtr;

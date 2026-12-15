@@ -36,6 +36,7 @@
 //!         device_identifier: None,
 //!         bitwarden_package_type: None,
 //!         bitwarden_client_version: Some(env!("CARGO_PKG_VERSION").to_string()),
+//!         ..Default::default()
 //!     };
 //!     let mut client = Client::new(Some(settings));
 //!

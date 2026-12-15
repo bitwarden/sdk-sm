@@ -49,6 +49,7 @@ jobs:
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
         with:
           toolchain: stable
+          components: llvm-tools
 
       - name: Cache cargo registry
         uses: Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5 # v2.8.2
@@ -87,6 +88,25 @@ jobs:
           RUSTFLAGS: "-D warnings"
           MACOSX_DEPLOYMENT_TARGET: "10.14" # allows using new macos runner versions while still supporting older systems
         run: cargo build --locked -p bitwarden-c --target ${{ matrix.settings.target }} --release
+
+      # Go 1.27+ refuses to link archives with LLVM bitcode sections, which Rust's prebuilt std
+      # embeds in every object (__LLVM,* on Mach-O, .llvmbc/.llvmcmd on ELF and COFF).
+      - name: Strip LLVM bitcode from libbitwarden_c.a
+        if: ${{ matrix.settings.target != 'x86_64-pc-windows-msvc' }}
+        shell: bash
+        env:
+          _TARGET: ${{ matrix.settings.target }}
+        run: |
+          SYSROOT="$(rustc --print sysroot)"
+          HOST="$(rustc -vV | sed -n 's/^host: //p')"
+          # llvm-objcopy loads the toolchain's shared LLVM library (lib/, or bin/ on Windows).
+          export DYLD_LIBRARY_PATH="$SYSROOT/lib" LD_LIBRARY_PATH="$SYSROOT/lib" PATH="$SYSROOT/bin:$PATH"
+          for lib in target/"$_TARGET"/release*/libbitwarden_c.a; do
+            "$SYSROOT/lib/rustlib/$HOST/bin/llvm-objcopy" \
+              --remove-section=__LLVM,__bitcode --remove-section=__LLVM,__cmdline \
+              --remove-section=.llvmbc --remove-section=.llvmcmd \
+              "$lib"
+          done
 
       - name: Upload Artifact
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

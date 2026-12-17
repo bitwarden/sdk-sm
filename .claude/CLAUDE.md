@@ -78,9 +78,13 @@ Key feature flags include:
 
 ### Generating Schemas
 
-When you modify the Rust API structs, regenerate the JSON schemas and language bindings:
+When you modify the Rust API structs, regenerate the JSON schemas and language bindings. This needs
+Node.js 24 (`.nvmrc`) with Corepack enabled, which provides the `pnpm` version pinned in
+`package.json`:
 
 ```bash
+corepack enable
+pnpm install --frozen-lockfile
 pnpm run schemas
 ```
 

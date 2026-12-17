@@ -8,6 +8,8 @@ import (
 
 type BitwardenClientInterface interface {
 	AccessTokenLogin(accessToken string, stateFile *string) error
+	LoginOidc(decryptKey string, oidcTokenFile string) error
+	Oidc() OidcClientInterface
 	Projects() ProjectsInterface
 	Secrets() SecretsInterface
 	Generators() GeneratorsInterface
@@ -21,6 +23,7 @@ type BitwardenClient struct {
 	projects      ProjectsInterface
 	secrets       SecretsInterface
 	generators    GeneratorsInterface
+	oidc          OidcClientInterface
 }
 
 func NewBitwardenClient(apiURL *string, identityURL *string) (BitwardenClientInterface, error) {
@@ -52,6 +55,7 @@ func NewBitwardenClient(apiURL *string, identityURL *string) (BitwardenClientInt
 		projects:      NewProjects(runner),
 		secrets:       NewSecrets(runner),
 		generators:    NewGenerators(runner),
+		oidc:          NewOidcClient(runner),
 	}, nil
 }
 
@@ -66,6 +70,14 @@ func (c *BitwardenClient) AccessTokenLogin(accessToken string, stateFile *string
 
 	var response AccessTokenLoginResponse
 	return checkSuccessAndError(responseStr, &response)
+}
+
+func (c *BitwardenClient) LoginOidc(decryptKey string, oidcTokenFile string) error {
+	return c.oidc.LoginOidc(decryptKey, oidcTokenFile)
+}
+
+func (c *BitwardenClient) Oidc() OidcClientInterface {
+	return c.oidc
 }
 
 func (c *BitwardenClient) Projects() ProjectsInterface {

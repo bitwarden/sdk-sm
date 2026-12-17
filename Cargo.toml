@@ -59,3 +59,41 @@ lto = "off"
 # Stripping the binary reduces the size by ~30%, but the stacktraces won't be usable anymore.
 # This is fine as long as we don't have any unhandled panics, but let's keep it disabled for now
 # strip = true
+
+# TEMP (proof of concept): points the SDK crates at the sdk-internal branch that adds the workload
+# identity (OIDC) login, so it can be built before it is released. Replace with the released crate
+# versions once the sdk-internal release is cut (MVP-34), then delete this section.
+# At that point also revert: the ml-dsa requirement in crates/bitwarden and the wasm-bindgen pin in
+# crates/bitwarden-wasm (both aligned with sdk-internal), and regenerate Cargo.lock.
+[patch.crates-io]
+bitwarden-access-token = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-access-token-crypto = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-api-api = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-api-base = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-api-identity = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-api-key-connector = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-auth = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-cli = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-commercial-marker = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-core = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-core-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-crypto = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-crypto-cipher-suite = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-crypto-primitives = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-encoding = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-error = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-error-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-generators = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-logging = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-logging-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-managed-settings-types = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-organizations = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-policies = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-random = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-sensitive-value = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-state = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-state-bridge-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-threading = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-uuid = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-uuid-macro = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }
+bitwarden-sm = { git = "https://github.com/bitwarden/sdk-internal", branch = "poc-oidc/05-oidc-login-and-renewal" }

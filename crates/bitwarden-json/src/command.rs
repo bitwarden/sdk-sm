@@ -13,6 +13,8 @@ use bitwarden::{
         },
     },
 };
+use std::{fmt, path::PathBuf};
+
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -28,6 +30,16 @@ pub enum Command {
     LoginAccessToken(AccessTokenLoginRequest),
 
     #[cfg(feature = "secrets")]
+    /// Login with a machine account decrypt-only key and a workload identity (OIDC) token
+    ///
+    /// The workload identity token is read from a file on every login and renewal, so rotated
+    /// tokens (for example projected Kubernetes service account tokens) are picked up. The session
+    /// is kept in memory only: no state is written to disk.
+    ///
+    /// Returns: [LoginOidcResponse]
+    LoginOidc(LoginOidcRequest),
+
+    #[cfg(feature = "secrets")]
     Secrets(SecretsCommand),
     #[cfg(feature = "secrets")]
     Projects(ProjectsCommand),
@@ -35,6 +47,34 @@ pub enum Command {
     Generators(GeneratorsCommand),
     #[cfg(debug_assertions)]
     Debug(DebugCommand),
+}
+
+/// Login to Bitwarden with a decrypt-only key and a workload identity (OIDC) token file
+#[cfg(feature = "secrets")]
+#[derive(Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct LoginOidcRequest {
+    /// Machine account decrypt-only key
+    pub decrypt_key: String,
+    /// Path to the file holding the workload identity token
+    pub oidc_token_file: PathBuf,
+}
+
+#[cfg(feature = "secrets")]
+impl fmt::Debug for LoginOidcRequest {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("LoginOidcRequest")
+            .field("oidc_token_file", &self.oidc_token_file)
+            .finish_non_exhaustive()
+    }
+}
+
+/// Result of a successful workload identity login
+#[cfg(feature = "secrets")]
+#[derive(Serialize, Deserialize, JsonSchema, Debug)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct LoginOidcResponse {
+    pub authenticated: bool,
 }
 
 #[cfg(feature = "secrets")]

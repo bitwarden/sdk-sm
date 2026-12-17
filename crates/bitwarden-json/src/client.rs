@@ -1,8 +1,13 @@
 #[cfg(feature = "secrets")]
-use bitwarden::secrets_manager::{ClientSettings, SecretsManagerClient};
+use std::sync::Arc;
 
 #[cfg(feature = "secrets")]
-use crate::command::{GeneratorsCommand, ProjectsCommand, SecretsCommand};
+use bitwarden::secrets_manager::{
+    ClientSettings, FileOidcTokenSource, OidcLoginRequest, SecretsManagerClient,
+};
+
+#[cfg(feature = "secrets")]
+use crate::command::{GeneratorsCommand, LoginOidcResponse, ProjectsCommand, SecretsCommand};
 use crate::{
     command::Command,
     response::{Response, ResponseIntoString},
@@ -52,6 +57,18 @@ impl Client {
             Command::LoginAccessToken(req) => {
                 client.auth().login_access_token(&req).await.into_string()
             }
+
+            #[cfg(feature = "secrets")]
+            Command::LoginOidc(req) => client
+                .login_oidc(OidcLoginRequest {
+                    decrypt_key: req.decrypt_key.into(),
+                    token_source: Arc::new(FileOidcTokenSource::new(req.oidc_token_file)),
+                })
+                .await
+                .map(|()| LoginOidcResponse {
+                    authenticated: true,
+                })
+                .into_string(),
 
             #[cfg(feature = "secrets")]
             Command::Secrets(cmd) => match cmd {

@@ -5,14 +5,14 @@
 - Python 3
 - Rust
 - `maturin` (install with `pip install maturin`, or `pip install maturin[patchelf]` on Linux)
-- `npm`
+- Node.js 24 with Corepack (`corepack enable`; provides the pinned `pnpm`)
 - `uv` (recommended; used in test automation)
 
 ## Build
 
 ```bash
-npm install
-npm run schemas # generate schemas.py
+pnpm install
+pnpm run schemas # generate schemas.py
 
 cd languages/python/
 ```

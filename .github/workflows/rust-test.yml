@@ -105,11 +105,31 @@ jobs:
       - name: Check
         run: cargo check -p bitwarden-wasm --target wasm32-unknown-unknown
 
+      - name: Set up Node
+        uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable Corepack
+        run: corepack enable && corepack prepare --activate
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
       - name: Install wasm-pack
-        run: npm --ignore-scripts ci
+        run: pnpm install --frozen-lockfile
 
       - name: Wasm-pack test firefox
-        run: npx --ignore-scripts wasm-pack test --headless --firefox crates/bitwarden-wasm
+        run: pnpm exec wasm-pack test --headless --firefox crates/bitwarden-wasm
 
       - name: Wasm-pack test chrome
-        run: npx --ignore-scripts wasm-pack test --headless --chrome crates/bitwarden-wasm
+        run: pnpm exec wasm-pack test --headless --chrome crates/bitwarden-wasm

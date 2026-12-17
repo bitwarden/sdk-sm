@@ -35,7 +35,7 @@ using [schemars](https://crates.io/crates/schemars). The _json schemas_ are late
 the API bindings for each language using [QuickType](https://github.com/quicktype/quicktype).
 
 ```bash
-npm run schemas
+pnpm run schemas
 ```
 
 ## Key Concepts
@@ -78,10 +78,14 @@ Key feature flags include:
 
 ### Generating Schemas
 
-When you modify the Rust API structs, regenerate the JSON schemas and language bindings:
+When you modify the Rust API structs, regenerate the JSON schemas and language bindings. This needs
+Node.js 24 (`.nvmrc`) with Corepack enabled, which provides the `pnpm` version pinned in
+`package.json`:
 
 ```bash
-npm run schemas
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run schemas
 ```
 
 This generates JSON schemas from Rust structs and updates all language binding code using QuickType.

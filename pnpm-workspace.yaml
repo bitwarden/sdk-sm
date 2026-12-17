@@ -1,0 +1,3 @@
+allowBuilds:
+  wasm-pack: false
+saveExact: true

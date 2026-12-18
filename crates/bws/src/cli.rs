@@ -237,12 +237,15 @@ mod tests {
 
     #[test]
     fn machine_account_key_equals_form_is_rejected() {
-        assert!(parse_cli_from(["bws", "--machine-account-key=secret", "project", "list"]).is_err());
+        assert!(
+            parse_cli_from(["bws", "--machine-account-key=secret", "project", "list"]).is_err()
+        );
     }
 
     #[test]
     fn command_line_without_key_parses() {
-        let cli = parse_cli_from(["bws", "--oidc-token-file", "/tmp/t", "project", "list"]).unwrap();
+        let cli =
+            parse_cli_from(["bws", "--oidc-token-file", "/tmp/t", "project", "list"]).unwrap();
         assert!(cli.machine_account_key.is_none());
     }
 }

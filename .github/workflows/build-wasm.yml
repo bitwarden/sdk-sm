@@ -46,7 +46,7 @@ jobs:
       - name: Install rust
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
         with:
-          toolchain: 1.88.0
+          toolchain: 1.94.0
           targets: wasm32-unknown-unknown
 
       - name: Cache cargo registry
@@ -55,7 +55,7 @@ jobs:
           key: wasm-cargo-cache
 
       - name: Install wasm-bindgen-cli
-        run: cargo install wasm-bindgen-cli --version 0.2.114
+        run: cargo install wasm-bindgen-cli --version 0.2.130
 
       - name: Build
         run: ./build.sh -r

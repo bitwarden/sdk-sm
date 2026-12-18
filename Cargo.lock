@@ -381,8 +381,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "bitwarden-access-token"
+version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
+dependencies = [
+ "bitwarden-access-token-crypto",
+ "bitwarden-crypto",
+ "bitwarden-encoding",
+ "bitwarden-sensitive-value",
+ "thiserror",
+ "uuid",
+]
+
+[[package]]
+name = "bitwarden-access-token-crypto"
+version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
+dependencies = [
+ "bitwarden-crypto",
+ "bitwarden-encoding",
+ "bitwarden-random",
+ "rand",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "zeroize",
+]
+
+[[package]]
 name = "bitwarden-api-api"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
  "bitwarden-api-base",
@@ -398,6 +427,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-api-base"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "http",
  "reqwest",
@@ -410,11 +440,13 @@ dependencies = [
  "thiserror",
  "tracing",
  "url",
+ "uuid",
 ]
 
 [[package]]
 name = "bitwarden-api-identity"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
  "bitwarden-api-base",
@@ -430,6 +462,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-api-key-connector"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
  "bitwarden-api-base",
@@ -444,8 +477,10 @@ dependencies = [
 [[package]]
 name = "bitwarden-auth"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
+ "bitwarden-access-token",
  "bitwarden-api-api",
  "bitwarden-api-identity",
  "bitwarden-api-key-connector",
@@ -455,6 +490,7 @@ dependencies = [
  "bitwarden-error",
  "bitwarden-ffi",
  "bitwarden-policies",
+ "bitwarden-sensitive-value",
  "bitwarden-state",
  "chrono",
  "ciborium",
@@ -463,6 +499,7 @@ dependencies = [
  "reqwest-middleware",
  "serde",
  "serde_bytes",
+ "serde_json",
  "serde_repr",
  "thiserror",
  "tokio",
@@ -485,6 +522,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-cli"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "clap",
  "color-eyre",
@@ -495,12 +533,15 @@ dependencies = [
 [[package]]
 name = "bitwarden-commercial-marker"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 
 [[package]]
 name = "bitwarden-core"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
+ "bitwarden-access-token",
  "bitwarden-api-api",
  "bitwarden-api-base",
  "bitwarden-api-identity",
@@ -513,6 +554,7 @@ dependencies = [
  "bitwarden-logging",
  "bitwarden-managed-settings-types",
  "bitwarden-random",
+ "bitwarden-sensitive-value",
  "bitwarden-state",
  "bitwarden-state-bridge-macro",
  "bitwarden-threading",
@@ -546,6 +588,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-core-macro"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -555,6 +598,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-crypto"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-api-key-connector",
  "bitwarden-crypto-primitives",
@@ -564,6 +608,7 @@ dependencies = [
  "bitwarden-logging",
  "bitwarden-random",
  "bitwarden-sensitive-value",
+ "bitwarden-uuid",
  "ciborium",
  "coset",
  "hex",
@@ -593,6 +638,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-crypto-primitives"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -605,6 +651,7 @@ dependencies = [
  "hkdf",
  "hmac",
  "ml-dsa",
+ "ml-kem",
  "p256",
  "p384",
  "p521",
@@ -614,6 +661,7 @@ dependencies = [
  "sec1",
  "sha1",
  "sha2",
+ "sha3",
  "subtle",
  "thiserror",
  "xaes-256-gcm",
@@ -623,6 +671,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-encoding"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-ffi",
  "data-encoding",
@@ -636,6 +685,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-error"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-error-macro",
  "js-sys",
@@ -646,6 +696,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-error-macro"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "darling 0.24.1",
  "proc-macro2",
@@ -656,6 +707,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-ffi"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-error",
  "bitwarden-ffi-macro",
@@ -669,6 +721,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-ffi-macro"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -678,6 +731,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-generators"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-core",
  "bitwarden-crypto",
@@ -710,6 +764,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-logging"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-ffi",
  "bitwarden-logging-macro",
@@ -723,6 +778,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-logging-macro"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -732,6 +788,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-managed-settings-types"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-error",
  "bitwarden-ffi",
@@ -755,6 +812,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-organizations"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-core",
  "bitwarden-crypto",
@@ -772,6 +830,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-policies"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
  "bitwarden-api-api",
@@ -807,6 +866,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-random"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-crypto-primitives",
  "bitwarden-error",
@@ -819,6 +879,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-sensitive-value"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-ffi",
  "serde",
@@ -827,6 +888,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-sm"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-api-api",
  "bitwarden-auth",
@@ -847,6 +909,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-state"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
  "bitwarden-error",
@@ -866,6 +929,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-state-bridge-macro"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -875,6 +939,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-sync"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "async-trait",
  "bitwarden-api-api",
@@ -890,6 +955,7 @@ dependencies = [
 [[package]]
 name = "bitwarden-threading"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "bitwarden-error",
  "bitwarden-ffi",
@@ -907,13 +973,20 @@ dependencies = [
 [[package]]
 name = "bitwarden-uuid"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
+ "bitwarden-ffi",
  "bitwarden-uuid-macro",
+ "serde",
+ "tsify",
+ "uuid",
+ "wasm-bindgen",
 ]
 
 [[package]]
 name = "bitwarden-uuid-macro"
 version = "4.0.0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"
 dependencies = [
  "quote",
  "syn 2.0.119",
@@ -2905,6 +2978,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "kem"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01737161ba802849cfd486b5bd209d38ba4943494c249a8126005170c7621edd"
+dependencies = [
+ "crypto-common 0.2.2",
+ "rand_core 0.10.1",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3074,6 +3157,22 @@ dependencies = [
  "pkcs8",
  "shake",
  "signature",
+ "zeroize",
+]
+
+[[package]]
+name = "ml-kem"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16c845dc1e952bf98a67f27a046bdeff42b5d99bd6594ea21dbe5b6d927bc305"
+dependencies = [
+ "hybrid-array",
+ "kem",
+ "module-lattice",
+ "pkcs8",
+ "rand_core 0.10.1",
+ "sha3",
+ "shake",
  "zeroize",
 ]
 
@@ -3315,6 +3414,7 @@ dependencies = [
  "elliptic-curve",
  "primefield",
  "primeorder",
+ "sha2",
 ]
 
 [[package]]
@@ -4422,6 +4522,17 @@ dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
  "digest 0.11.3",
+]
+
+[[package]]
+name = "sha3"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
+dependencies = [
+ "digest 0.11.3",
+ "keccak",
+ "sponge-cursor",
 ]
 
 [[package]]
@@ -5805,21 +5916,6 @@ dependencies = [
 ]
 
 [[patch.unused]]
-name = "bitwarden-access-token"
-version = "4.0.0"
-source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#46e22a5401a051542b140304d4f8b855d06eefd0"
-
-[[patch.unused]]
-name = "bitwarden-access-token-crypto"
-version = "4.0.0"
-source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#46e22a5401a051542b140304d4f8b855d06eefd0"
-
-[[patch.unused]]
 name = "bitwarden-crypto-cipher-suite"
 version = "4.0.0"
-source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#46e22a5401a051542b140304d4f8b855d06eefd0"
-
-[[patch.unused]]
-name = "bitwarden-crypto-primitives"
-version = "4.0.0"
-source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#46e22a5401a051542b140304d4f8b855d06eefd0"
+source = "git+https://github.com/bitwarden/sdk-internal?branch=poc-oidc%2F05-oidc-login-and-renewal#2efc363ac476b22b24fbb87754cebb9b17657fb5"

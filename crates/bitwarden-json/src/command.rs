@@ -1,3 +1,5 @@
+use std::{fmt, path::PathBuf};
+
 #[cfg(feature = "secrets")]
 use bitwarden::{
     generators::PasswordGeneratorRequest,
@@ -13,8 +15,6 @@ use bitwarden::{
         },
     },
 };
-use std::{fmt, path::PathBuf};
-
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

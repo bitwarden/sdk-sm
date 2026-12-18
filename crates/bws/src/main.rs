@@ -1,7 +1,8 @@
-use std::{path::PathBuf, str::FromStr};
+use std::{path::PathBuf, sync::Arc};
 
 use bitwarden::secrets_manager::{
-    AccessToken, AccessTokenLoginRequest, ClientSettings, SecretsManagerClient,
+    AccessToken, AccessTokenLoginRequest, ClientSettings, FileOidcTokenSource, OidcLoginRequest,
+    SecretsManagerClient,
 };
 use bitwarden_cli::install_color_eyre;
 use clap::{CommandFactory, Parser};
@@ -27,7 +28,7 @@ async fn main() -> Result<()> {
 }
 
 async fn process_commands() -> Result<()> {
-    let cli = Cli::parse();
+    let cli = parse_cli();
     let color = cli.color;
 
     install_color_eyre(color)?;
@@ -60,17 +61,17 @@ async fn process_commands() -> Result<()> {
         _ => (),
     }
 
-    let access_token = match cli.access_token {
-        Some(key) => key,
-        None => bail!("Missing access token"),
-    };
-    let access_token_obj: AccessToken = access_token.parse()?;
+    let credentials = Credentials::from_cli(
+        cli.access_token,
+        cli.oidc_token_file,
+        cli.machine_account_key,
+    )?;
 
     let profile = get_config_profile(
         &cli.server_url,
         &cli.profile,
         &cli.config_file,
-        &access_token,
+        &credentials.default_profile_key(),
     )?;
 
     let settings = profile
@@ -84,33 +85,53 @@ async fn process_commands() -> Result<()> {
         })
         .transpose()?;
 
-    let state_file = match get_state_opt_out(&profile) {
-        true => None,
-        false => match state::get_state_file(
-            profile.and_then(|p| p.state_dir).map(Into::into),
-            access_token_obj.access_token_id.to_string(),
-        ) {
-            Ok(state_file) => Some(state_file),
-            Err(e) => {
-                eprintln!(
-                    "Warning: {}\nRetrieving the state file failed. Attempting to continue without using state. Please set \"state_dir\" in your config file to avoid authentication limits.",
-                    e
-                );
-                None
-            }
-        },
-    };
-
     let client = SecretsManagerClient::new(settings);
 
-    // Load session or return if no session exists
-    let _ = client
-        .auth()
-        .login_access_token(&AccessTokenLoginRequest {
+    match credentials {
+        Credentials::AccessToken {
             access_token,
-            state_file,
-        })
-        .await?;
+            access_token_id,
+        } => {
+            let state_file = match get_state_opt_out(&profile) {
+                true => None,
+                false => match state::get_state_file(
+                    profile.and_then(|p| p.state_dir).map(Into::into),
+                    access_token_id,
+                ) {
+                    Ok(state_file) => Some(state_file),
+                    Err(e) => {
+                        eprintln!(
+                            "Warning: {}\nRetrieving the state file failed. Attempting to continue without using state. Please set \"state_dir\" in your config file to avoid authentication limits.",
+                            e
+                        );
+                        None
+                    }
+                },
+            };
+
+            // Load session or return if no session exists
+            let _ = client
+                .auth()
+                .login_access_token(&AccessTokenLoginRequest {
+                    access_token,
+                    state_file,
+                })
+                .await?;
+        }
+        Credentials::Oidc {
+            machine_account_key,
+            token_file,
+        } => {
+            // The session lives in memory only: no state file is read or written, and the
+            // workload token is re-read from the file whenever the access token is renewed.
+            client
+                .login_oidc(OidcLoginRequest {
+                    decrypt_key: machine_account_key.into(),
+                    token_source: Arc::new(FileOidcTokenSource::new(token_file)),
+                })
+                .await?;
+        }
+    }
 
     let organization_id = match client.get_access_token_organization() {
         Some(id) => id,
@@ -160,11 +181,66 @@ async fn process_commands() -> Result<()> {
     }
 }
 
+/// How bws authenticates, resolved from the command line and the environment.
+enum Credentials {
+    AccessToken {
+        access_token: String,
+        access_token_id: String,
+    },
+    Oidc {
+        machine_account_key: String,
+        token_file: PathBuf,
+    },
+}
+
+impl Credentials {
+    fn from_cli(
+        access_token: Option<String>,
+        oidc_token_file: Option<PathBuf>,
+        machine_account_key: Option<String>,
+    ) -> Result<Self> {
+        match (access_token, oidc_token_file) {
+            (Some(_), Some(_)) => {
+                bail!("Use either an access token or an OIDC token file, not both")
+            }
+            (Some(access_token), None) => {
+                let access_token_id = access_token
+                    .parse::<AccessToken>()?
+                    .access_token_id
+                    .to_string();
+                Ok(Self::AccessToken {
+                    access_token,
+                    access_token_id,
+                })
+            }
+            (None, Some(token_file)) => match machine_account_key {
+                Some(machine_account_key) => Ok(Self::Oidc {
+                    machine_account_key,
+                    token_file,
+                }),
+                None => bail!("Missing machine account key ({MACHINE_ACCOUNT_KEY_VAR_NAME})"),
+            },
+            (None, None) => bail!("Missing access token"),
+        }
+    }
+
+    /// The profile used when `--profile` is not given. Access tokens select the profile named
+    /// after their id; workload identity logins use the default profile.
+    fn default_profile_key(&self) -> String {
+        match self {
+            Self::AccessToken {
+                access_token_id, ..
+            } => access_token_id.clone(),
+            Self::Oidc { .. } => "default".to_string(),
+        }
+    }
+}
+
 fn get_config_profile(
     server_url: &Option<String>,
     profile: &Option<String>,
     config_file: &Option<PathBuf>,
-    access_token: &str,
+    default_profile_key: &str,
 ) -> Result<Option<config::Profile>, color_eyre::Report> {
     let config = config::load_config(config_file.as_deref(), config_file.is_some())?;
 
@@ -182,9 +258,7 @@ fn get_config_profile(
         let profile_key = if let Some(profile) = profile {
             profile.to_owned()
         } else {
-            AccessToken::from_str(access_token)?
-                .access_token_id
-                .to_string()
+            default_profile_key.to_owned()
         };
 
         config.select_profile(&profile_key, profile_defined)?
@@ -200,4 +274,52 @@ fn get_state_opt_out(profile: &Option<Profile>) -> bool {
     }
 
     false
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ACCESS_TOKEN: &str = "0.ec2c1d46-6a4b-4751-a310-af9601317f2d.C2IgxjjLF7qSshsbwe8JGcbM075YXw:X8vbvA0bduihIDe/qrzIQQ==";
+
+    #[test]
+    fn oidc_requires_the_machine_account_key() {
+        let err = Credentials::from_cli(None, Some("/token".into()), None)
+            .err()
+            .unwrap();
+        assert!(err.to_string().contains("BWS_MACHINE_ACCOUNT_KEY"));
+    }
+
+    #[test]
+    fn access_token_and_oidc_token_file_conflict() {
+        let err = Credentials::from_cli(
+            Some(ACCESS_TOKEN.into()),
+            Some("/token".into()),
+            Some("key".into()),
+        )
+        .err()
+        .unwrap();
+        assert!(err.to_string().contains("not both"));
+    }
+
+    #[test]
+    fn missing_credentials_are_rejected() {
+        assert!(Credentials::from_cli(None, None, Some("key".into())).is_err());
+    }
+
+    #[test]
+    fn oidc_uses_the_default_profile() {
+        let credentials =
+            Credentials::from_cli(None, Some("/token".into()), Some("key".into())).unwrap();
+        assert_eq!(credentials.default_profile_key(), "default");
+    }
+
+    #[test]
+    fn access_token_selects_the_profile_named_after_its_id() {
+        let credentials = Credentials::from_cli(Some(ACCESS_TOKEN.into()), None, None).unwrap();
+        assert_eq!(
+            credentials.default_profile_key(),
+            "ec2c1d46-6a4b-4751-a310-af9601317f2d"
+        );
+    }
 }

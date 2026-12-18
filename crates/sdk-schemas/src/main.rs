@@ -98,6 +98,7 @@ struct SchemaTypes {
 
     // Output types for Client::run_command
     login_access_token: Response<bitwarden::secrets_manager::AccessTokenLoginResponse>,
+    login_oidc: Response<bitwarden_json::command::LoginOidcResponse>,
     secret_identifiers: Response<bitwarden::secrets_manager::secrets::SecretIdentifiersResponse>,
     secret: Response<bitwarden::secrets_manager::secrets::SecretResponse>,
     secrets: Response<bitwarden::secrets_manager::secrets::SecretsResponse>,

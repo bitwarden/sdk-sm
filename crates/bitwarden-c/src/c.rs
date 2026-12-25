@@ -54,7 +54,7 @@ pub extern "C" fn run_command_async(
         let result = client.client.run_command(input_str.as_str()).await;
         let str_result = match std::ffi::CString::new(result) {
             Ok(cstr) => cstr.into_raw(),
-            Err(_) => panic!("failed to return comment result: null encountered"),
+            Err(_) => panic!("failed to return command result: null encountered"),
         };
 
         // run completed function

@@ -36,7 +36,7 @@ use schemars::{JsonSchema, Schema, schema_for};
 ///
 /// ## Path specified
 ///
-/// You can also specify a custom path and type, separated by a comman
+/// You can also specify a custom path and type, separated by a comma.
 ///
 /// ### Examples
 ///

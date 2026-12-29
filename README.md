@@ -59,8 +59,13 @@ To ensure type safety in the API, _json schemas_ are generated from the rust str
 using [schemars](https://crates.io/crates/schemars). The _json schemas_ are later used to generate
 the API bindings for each language using [QuickType](https://github.com/quicktype/quicktype).
 
+Generating the schemas requires Node.js 24 (see `.nvmrc`) with Corepack enabled. Corepack provides
+the `pnpm` version pinned in `package.json`.
+
 ```bash
-npm run schemas
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run schemas
 ```
 
 ## Developer tools

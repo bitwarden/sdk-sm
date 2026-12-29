@@ -32,8 +32,8 @@ build_directory() {
 }
 
 common_setup() {
-	npm install >/dev/null
-	npm run schemas >/dev/null
+	corepack pnpm install --frozen-lockfile >/dev/null
+	corepack pnpm run schemas >/dev/null
 	cargo build --quiet >/dev/null
 }
 

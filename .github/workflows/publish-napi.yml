@@ -110,19 +110,32 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           registry-url: "https://registry.npmjs.org/"
-          cache: "npm"
-          cache-dependency-path: crates/bitwarden-napi/package-lock.json
+
+      - name: Enable Corepack
+        run: corepack enable && corepack prepare --activate
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('crates/bitwarden-napi/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Run tsc
-        run: npm run tsc
+        run: pnpm run tsc
 
       - name: Move artifacts
-        run: npm run artifacts
+        run: pnpm run artifacts
 
       - name: Publish NPM
         if: ${{ inputs.release_type != 'Dry Run' }}
